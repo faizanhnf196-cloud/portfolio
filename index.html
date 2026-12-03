@@ -174,6 +174,15 @@ section{padding:72px 0}
 .service h3{font-size:18px;color:var(--ink)}
 .service p{margin:0;font-size:15px;color:var(--muted)}
 @media (max-width:1000px){.services{grid-template-columns:1fr 1fr}}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rec{margin:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:16px;padding:26px 26px 22px}
+.rec blockquote{margin:0;font-size:16px;line-height:1.65;color:var(--text)}
+.rec blockquote::before{content:"\201C";display:block;font-family:var(--display);font-size:48px;line-height:.6;color:var(--teal);margin-bottom:10px}
+.rec figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.rec figcaption b a{color:var(--ink);text-decoration:none}
+.rec figcaption b a:hover{text-decoration:underline}
+.rec figcaption span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.recs{grid-template-columns:1fr}}
 @media (max-width:520px){.services{grid-template-columns:1fr}}
 
 /* timeline */
@@ -229,6 +238,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
         <li><a href="#impact">Results</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#recommendations">Reviews</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -487,6 +497,24 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
           <li>Built an Odoo ticketing system from scratch for airline sales, payments and refunds.</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="recommendations" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Recommendations</p>
+    <h2 class="sec-title">What people I've worked with say</h2>
+    <p class="sec-intro">From my LinkedIn profile, written by a client and a former teammate. <a href="https://www.linkedin.com/in/muhammad-faizan-a458b4a0/details/recommendations/" target="_blank" rel="noopener">See them on LinkedIn</a>.</p>
+    <div class="recs">
+      <figure class="rec">
+        <blockquote>Muhammad worked tirelessly on several of our HR modules for Odoo, against strict timeframes. This included Contract Amendments, Leavers, Probation Management and Payslips - all of which affected almost 4,000 of staff on our payroll. He helped troubleshoot any issues and we faced and helped make changes as and when we needed them, often at short notice.</blockquote>
+        <figcaption><b><a href="https://www.linkedin.com/in/chrisalanrichardson/" target="_blank" rel="noopener">Christopher Richardson</a></b><span>Project Co-ordinator, BlueBuild Energy ROI · Client</span></figcaption>
+      </figure>
+      <figure class="rec">
+        <blockquote>I had the pleasure of working with Faizan during our time at ERPify (now Numla), where he played a key role in building and maintaining complex Odoo HR and Payroll solutions. He took strong ownership of intricate time-off rules, payroll deductions, and end-to-end payroll processing, while also developing our outbound interface module and REST APIs to reliably sync data with external systems and mobile app. Faizan is a dependable, detail-oriented Odoo developer who handles tricky business logic with clarity and would be a strong addition to any engineering team.</blockquote>
+        <figcaption><b><a href="https://www.linkedin.com/in/muhammad-usama-imran-b0284715a/" target="_blank" rel="noopener">Muhammad Usama Imran</a></b><span>Chief Solutions Architect · Worked with Faizan at ERPify (Numla)</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
