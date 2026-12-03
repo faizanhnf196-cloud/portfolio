@@ -51,6 +51,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
+/* floating header */
+.navwrap{position:relative;z-index:5}
+.navwrap.stuck{position:fixed;top:0;left:0;right:0;max-width:none;margin:0;background:rgba(8,21,43,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 18px rgba(0,0,0,.28);animation:navIn .25s ease-out}
+.navwrap.stuck .nav{max-width:1072px;margin:0 auto;padding:10px 0}
+.navwrap.stuck .mono{width:38px;height:32px}
+.navwrap.stuck .connect{padding:9px 18px}
+.nav ul a.active{color:var(--teal-bright)}
+@keyframes navIn{from{transform:translateY(-100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.navwrap.stuck{animation:none}}
+section[id]{scroll-margin-top:84px}
 /* masthead */
 .mast{position:relative;overflow:hidden;color:#fff;background:linear-gradient(100deg,#08152B 0%,#0B1D3A 45%,#0E2546 100%)}
 .nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;flex-wrap:nowrap}
@@ -226,7 +236,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 <body>
 
 <header class="mast">
-  <div class="wrap">
+  <div class="wrap navwrap" id="navwrap">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top">
         <svg class="mono" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 36V6l20 18L44 6v30" fill="none" stroke="url(#mg)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FE6D3"/><stop offset="1" stop-color="#1E9BE0"/></linearGradient></defs></svg>
@@ -585,5 +595,23 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
      replace YOUR-CODE below with your code, and remove the two comment lines around the script.
 <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
+<script>
+(function(){
+  var w=document.getElementById('navwrap'),m=document.querySelector('.mast');
+  if(!w)return;
+  var h=w.offsetHeight;
+  function onScroll(){
+    var stuck=window.scrollY>h+40;
+    if(stuck&&!w.classList.contains('stuck')){m.style.paddingTop=h+'px';w.classList.add('stuck');}
+    else if(!stuck&&w.classList.contains('stuck')){w.classList.remove('stuck');m.style.paddingTop='';}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links=[].slice.call(document.querySelectorAll('.nav ul a[href^="#"]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});
+  }
+})();
+</script>
 </body>
 </html>
