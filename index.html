@@ -431,11 +431,14 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
       <div class="metric"><b>Attack stopped</b><p>Found a crypto-mining cron job, traced it to XML-RPC, removed it and hardened access.</p></div>
       <div class="metric"><b>Team standard</b><p>GitLab Merge-Request deployment I introduced is still how the team releases.</p></div>
     </div>
-    <h3 class="perf-title">Performance case studies</h3>
-    <p class="sec-intro">Slow call-centre screens in eTrack (Odoo 12). I found the slow queries with the PostgreSQL slow-query log and EXPLAIN ANALYZE, traced each one to the module code, and fixed it with targeted indexes: no code change and no table locks, so users kept working. Measured before and after on staging.</p>
+    <h3 class="perf-title">Case studies: performance and security</h3>
+    <p class="sec-intro">Slow screens in eTrack (Odoo 12), the system the call centre and 500+ field technicians use. Each time I measured first, found the real cause with SQL tracing and EXPLAIN ANALYZE, fixed it with targeted indexes and cleaner ORM code, and proved the result before and after. I also found and removed a hidden crypto miner on an Odoo server and hardened it without downtime.</p>
     <div class="shots perf-shots">
-      <figure><img src="assets/perf_helpdesk.jpg" alt="Helpdesk ticket search by number went from 1.6 seconds to 0.007 seconds, and the full ticket search from 0.59 seconds to 0.13 to 0.32 seconds, with 11 indexes" width="1200" height="579" loading="lazy"><figcaption>Helpdesk: ticket search by number 1.6 s → 0.007 s, with 11 indexes.</figcaption></figure>
-      <figure><img src="assets/perf_statement.jpg" alt="Statement of Account query went from 790 milliseconds to 2.7 milliseconds; data pages read fell from 106,348 to 1,333" width="1200" height="598" loading="lazy"><figcaption>Statement of Account: 790 ms → 2.7 ms, reading 80× less data.</figcaption></figure>
+      <figure><img src="assets/perf_child_wo.jpg" alt="Child work-order creation went from over 5 minutes to about 6 seconds, roughly 50 times faster, live" width="1200" height="621" loading="lazy"><figcaption>Child work orders: 5+ min → ~6 s, live. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7525184820981678080/" target="_blank" rel="noopener">Read the full story on LinkedIn</a></figcaption></figure>
+      <figure><img src="assets/perf_helpdesk.jpg" alt="Helpdesk ticket search by number went from 1.6 seconds to 0.007 seconds, and the full ticket search from 0.59 seconds to 0.13 to 0.32 seconds, with 11 indexes" width="1200" height="579" loading="lazy"><figcaption>Helpdesk: ticket search by number 1.6 s → 0.007 s, with 11 indexes. Measured on staging.</figcaption></figure>
+      <figure><img src="assets/perf_statement.jpg" alt="Statement of Account query went from 790 milliseconds to 2.7 milliseconds; data pages read fell from 106,348 to 1,333" width="1200" height="598" loading="lazy"><figcaption>Statement of Account: 790 ms → 2.7 ms, reading 80× less data. Measured on staging.</figcaption></figure>
+
+      <figure><img src="assets/security_incident.jpg" alt="642 login attempts as admin through open XML-RPC; a crypto miner ran from an Odoo scheduled action disguised as a health check; removed and the server secured in 8 steps with zero downtime" width="1200" height="587" loading="lazy"><figcaption>642 attempts on XML-RPC, a hidden miner, 8 hardening steps, zero downtime. <a href="https://www.linkedin.com/posts/muhammad-faizan-a458b4a0_odoo-odoodevelopment-cybersecurity-share-7525222678526537729-xKfg/" target="_blank" rel="noopener">Read the full story on LinkedIn</a></figcaption></figure>
     </div>
   </div>
 </section>
