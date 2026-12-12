@@ -469,7 +469,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
       </div>
       <div class="cs-panels">
       <div role="tabpanel" class="cs-panel" id="cs-wo" aria-labelledby="cs-wo-tab">
-        <p class="cs-badge">Live</p>
+        
         <h3>Child work orders: 5 min → 6 s</h3>
         <p class="cs-sum">Call-centre agents waited over 5 minutes for one button while the customer was on the phone. I traced the SQL behind it, added targeted indexes and removed repeated ORM searches.</p>
         <div class="cs-stats"><div><b>~50×</b><span>faster</span></div><div><b>98%</b><span>less waiting</span></div><div><b>0</b><span>downtime</span></div></div>
@@ -485,7 +485,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
         </div>
       </div>
       <div role="tabpanel" class="cs-panel" id="cs-hd" aria-labelledby="cs-hd-tab" hidden>
-        <p class="cs-badge">Staging</p>
+        
         <h3>Helpdesk ticket search: 1.6 s → 0.007 s</h3>
         <p class="cs-sum">The first screen agents use on every call was slow to find tickets and customers. Using the slow-query log and EXPLAIN ANALYZE, I added 11 targeted indexes with no code change.</p>
         <div class="cs-stats"><div><b>~200×</b><span>faster by ticket no.</span></div><div><b>11</b><span>indexes</span></div><div><b>0</b><span>table locks</span></div></div>
@@ -501,7 +501,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
         </div>
       </div>
       <div role="tabpanel" class="cs-panel" id="cs-soa" aria-labelledby="cs-soa-tab" hidden>
-        <p class="cs-badge">Staging</p>
+        
         <h3>Statement of Account: 790 ms → 2.7 ms</h3>
         <p class="cs-sum">One missing index made PostgreSQL scan a whole journal-entries table for each customer. EXPLAIN (ANALYZE, BUFFERS) showed it; one index fixed it.</p>
         <div class="cs-stats"><div><b>80×</b><span>less data read</span></div><div><b>543 ms</b><span>JIT removed</span></div><div><b>3</b><span>indexes</span></div></div>
@@ -517,7 +517,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
         </div>
       </div>
       <div role="tabpanel" class="cs-panel" id="cs-sec" aria-labelledby="cs-sec-tab" hidden>
-        <p class="cs-badge">Fixed</p>
+        
         <h3>Security incident: 642 attempts</h3>
         <p class="cs-sum">A healthy-looking server was quietly mining crypto. I found 642 "admin" login attempts on open XML-RPC in archived logs and a miner hidden in a scheduled action, then hardened the server.</p>
         <div class="cs-stats"><div><b>8</b><span>hardening steps</span></div><div><b>0</b><span>downtime</span></div><div><b>1</b><span>miner removed</span></div></div>
