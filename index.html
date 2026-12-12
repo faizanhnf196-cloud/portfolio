@@ -144,6 +144,8 @@ section{padding:72px 0}
 .shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .shots img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
 .shots figcaption{font-size:14px;color:var(--muted)}
+.perf-title{margin:40px 0 8px;font-size:20px;color:var(--ink)}
+.perf-shots{grid-template-columns:1fr 1fr;margin-top:16px}
 .stack{display:flex;flex-direction:column;gap:16px}
 .more summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:16px;padding:4px 0}
 .more summary:hover{text-decoration:underline}
@@ -428,6 +430,12 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
       <div class="metric"><b>500+ users</b><p>Field technicians reporting on-site work through eTrack and its mobile app.</p></div>
       <div class="metric"><b>Attack stopped</b><p>Found a crypto-mining cron job, traced it to XML-RPC, removed it and hardened access.</p></div>
       <div class="metric"><b>Team standard</b><p>GitLab Merge-Request deployment I introduced is still how the team releases.</p></div>
+    </div>
+    <h3 class="perf-title">Performance case studies</h3>
+    <p class="sec-intro">Slow call-centre screens in eTrack (Odoo 12). I found the slow queries with the PostgreSQL slow-query log and EXPLAIN ANALYZE, traced each one to the module code, and fixed it with targeted indexes: no code change and no table locks, so users kept working. Measured before and after on staging.</p>
+    <div class="shots perf-shots">
+      <figure><img src="assets/perf_helpdesk.jpg" alt="Helpdesk ticket search by number went from 1.6 seconds to 0.007 seconds, and the full ticket search from 0.59 seconds to 0.13 to 0.32 seconds, with 11 indexes" width="1200" height="579" loading="lazy"><figcaption>Helpdesk: ticket search by number 1.6 s → 0.007 s, with 11 indexes.</figcaption></figure>
+      <figure><img src="assets/perf_statement.jpg" alt="Statement of Account query went from 790 milliseconds to 2.7 milliseconds; data pages read fell from 106,348 to 1,333" width="1200" height="598" loading="lazy"><figcaption>Statement of Account: 790 ms → 2.7 ms, reading 80× less data.</figcaption></figure>
     </div>
   </div>
 </section>
