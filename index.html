@@ -144,13 +144,35 @@ section{padding:72px 0}
 .shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .shots img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
 .shots figcaption{font-size:14px;color:var(--muted)}
-.perf-title{margin:40px 0 8px;font-size:20px;color:var(--ink)}
-.perf-shots{grid-template-columns:1fr 1fr;margin-top:16px}
-.psr4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
-.psr4 ul{margin:0;padding-left:18px;font-size:16px}.psr4 li{margin-bottom:6px}
-.cs-fig{margin:0;max-width:820px;display:flex;flex-direction:column;gap:8px}.cs-fig img{width:100%;height:auto;border-radius:12px}.cs-fig figcaption{font-size:14px;color:var(--muted)}
-.cs .tagline{margin-top:4px}
-@media (max-width:760px){.psr4{grid-template-columns:1fr}}
+.cs-box{display:grid;grid-template-columns:280px minmax(0,1fr);background:var(--ink);border-radius:20px;overflow:hidden;color:#E6EDF3}
+.cs-tabs{display:flex;flex-direction:column;background:#0A1522;padding:10px}
+.cs-tab{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:18px 18px;border-radius:12px;border-left:3px solid transparent}
+.cs-tab:hover{background:#13253A}
+.cs-tab[aria-selected="true"]{background:#16304A;border-left-color:#3FE6D3}
+.cs-tab:focus-visible{outline:2px solid #3FE6D3;outline-offset:2px}
+.cs-big{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.cs-tab[aria-selected="true"] .cs-big{color:#3FE6D3}
+.cs-lbl{font-size:14px;color:#9FB2C6}
+.cs-panel{padding:36px 40px}
+.cs-badge{display:inline-block;margin:0 0 10px;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:6px;background:#163A2F;color:#6EE7B0}
+.cs-panel h3{margin:0 0 10px;font-family:var(--display);font-size:28px;color:#fff}
+.cs-sum{margin:0;font-size:17px;line-height:1.6;color:#C9D6E2;max-width:62ch}
+.cs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.cs-stats div{background:#132A41;border-radius:12px;padding:16px 18px}
+.cs-stats b{display:block;font-family:var(--display);font-size:26px;color:#fff}
+.cs-stats span{font-size:14px;color:#9FB2C6}
+.cs-more{all:unset;cursor:pointer;font-weight:600;color:#0E1B2C;background:#3FE6D3;padding:11px 18px;border-radius:10px}
+.cs-more:hover{background:#6EF0E1}.cs-more:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cs-more[aria-expanded="true"]{background:transparent;color:#3FE6D3;box-shadow:inset 0 0 0 1.5px #3FE6D3}
+.cs-full[hidden],.cs-panel[hidden]{display:none}
+.cs-full{margin-top:28px;padding-top:28px;border-top:1px solid #23394F;display:grid;gap:26px}
+.cs-full .psr4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.cs-full h4{color:#7FE0CF}.cs-full p,.cs-full li{color:#D5E0EA;font-size:16px;line-height:1.6}
+.cs-full ul{margin:0;padding-left:18px}.cs-full li{margin-bottom:6px}.cs-full b{color:#fff}
+.cs-fig{margin:0;display:flex;flex-direction:column;gap:8px;max-width:820px}.cs-fig img{width:100%;height:auto;border-radius:12px}
+.cs-fig figcaption{font-size:14px;color:#9FB2C6}.cs-fig a{color:#3FE6D3}
+@media (max-width:860px){.cs-box{grid-template-columns:1fr}.cs-tabs{flex-direction:row;overflow-x:auto}.cs-tab{flex:0 0 auto;border-left:0;border-bottom:3px solid transparent}.cs-tab[aria-selected="true"]{border-bottom-color:#3FE6D3}.cs-panel{padding:26px 22px}.cs-full .psr4,.cs-stats{grid-template-columns:1fr}}
+
 .stack{display:flex;flex-direction:column;gap:16px}
 .more summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:16px;padding:4px 0}
 .more summary:hover{text-decoration:underline}
@@ -429,80 +451,89 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <p class="kicker">Impact in production</p>
     <h2 class="sec-title">Problems I solved at work</h2>
-    <p class="sec-intro">Selected results from Lootah BC Gas, where I owned eTrack, the Odoo platform field technicians use every day.</p>
-    <div class="impact">
-      <div class="metric"><b>5 min → 6 s</b><p>Child work-order creation, after PostgreSQL indexing and query optimisation.</p></div>
-      <div class="metric"><b>500+ users</b><p>Field technicians reporting on-site work through eTrack and its mobile app.</p></div>
-      <div class="metric"><b>Attack stopped</b><p>Found a crypto-mining cron job, traced it to XML-RPC, removed it and hardened access.</p></div>
-      <div class="metric"><b>Team standard</b><p>GitLab Merge-Request deployment I introduced is still how the team releases.</p></div>
-    </div>
-    <h3 class="perf-title">Case studies</h3>
-    <p class="sec-intro">Four real problems I solved at Lootah BC Gas: what went wrong, how I found the cause, what I changed and what it achieved.</p>
-    <article class="case cs">
-      <div class="case-head">
-        <div>
-          <h3>Child work orders: 5+ minutes to about 6 seconds</h3>
-          <p class="tagline">The call centre waited minutes for one button. Now it takes seconds.</p>
-        </div>
-        <div class="pills"><span class="pill live">Live</span><span class="pill">Odoo 12</span><span class="pill">PostgreSQL</span><span class="pill">ORM</span></div>
+    <p class="sec-intro">Real cases from Lootah BC Gas, where I owned eTrack, the Odoo platform 500+ field technicians and the call centre use every day. Pick a case for the short version, then open the full analysis: what went wrong, how I found the cause, what I changed and what it achieved.</p>
+    <div class="cs-box">
+      <div class="cs-tabs" role="tablist" aria-label="Case studies">
+        <button type="button" role="tab" class="cs-tab" id="cs-wo-tab" aria-controls="cs-wo" aria-selected="true">
+          <span class="cs-big">5 min → 6 s</span><span class="cs-lbl">Child work orders</span>
+        </button>
+        <button type="button" role="tab" class="cs-tab" id="cs-hd-tab" aria-controls="cs-hd" aria-selected="false" tabindex="-1">
+          <span class="cs-big">1.6 s → 0.007 s</span><span class="cs-lbl">Helpdesk ticket search</span>
+        </button>
+        <button type="button" role="tab" class="cs-tab" id="cs-soa-tab" aria-controls="cs-soa" aria-selected="false" tabindex="-1">
+          <span class="cs-big">790 ms → 2.7 ms</span><span class="cs-lbl">Statement of Account</span>
+        </button>
+        <button type="button" role="tab" class="cs-tab" id="cs-sec-tab" aria-controls="cs-sec" aria-selected="false" tabindex="-1">
+          <span class="cs-big">642 attempts</span><span class="cs-lbl">Security incident</span>
+        </button>
       </div>
-      <div class="psr psr4">
+      <div class="cs-panels">
+      <div role="tabpanel" class="cs-panel" id="cs-wo" aria-labelledby="cs-wo-tab">
+        <p class="cs-badge">Live</p>
+        <h3>Child work orders: 5 min → 6 s</h3>
+        <p class="cs-sum">Call-centre agents waited over 5 minutes for one button while the customer was on the phone. I traced the SQL behind it, added targeted indexes and removed repeated ORM searches.</p>
+        <div class="cs-stats"><div><b>~50×</b><span>faster</span></div><div><b>98%</b><span>less waiting</span></div><div><b>0</b><span>downtime</span></div></div>
+        <button type="button" class="cs-more" aria-expanded="false" aria-controls="cs-wo-full">Read the full analysis</button>
+        <div class="cs-full" id="cs-wo-full" hidden>
+          <div class="psr psr4">
         <div><h4>The problem</h4><p>Call-centre agents create child work orders while the customer is still on the phone. Every time, the screen froze for more than 5 minutes. Agents opened extra tabs, clicked twice and created duplicate work orders.</p></div>
         <div><h4>How I found the cause</h4><p>I reproduced the issue on a test server with production-sized data, so live users were never affected. Then I traced the SQL queries behind that one button. A few lookups were scanning large tables row by row, and they ran again for every record being created.</p></div>
         <div><h4>What I changed</h4><ul><li>Added PostgreSQL indexes only on the fields those lookups filter by, not indexes everywhere.</li><li>Cleaned up the ORM code: removed searches inside loops and batched the reads, so Odoo asks the database once instead of hundreds of times.</li><li>Compared timings before and after on the test server, got sign-off, and released to live with zero downtime.</li></ul></div>
         <div><h4>The result</h4><p>The same action on the same data now takes <b>about 6 seconds</b>: roughly <b>50× faster</b>, with 98% less waiting for every agent, every day. The call centre has used it smoothly since.</p></div>
-      </div>
-      <figure class="cs-fig"><img src="assets/perf_child_wo.jpg" alt="Child work-order creation went from over 5 minutes to about 6 seconds, roughly 50 times faster, live" width="1200" height="621" loading="lazy"><figcaption>Before and after, on live. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7525184820981678080/" target="_blank" rel="noopener">Read the story on LinkedIn</a></figcaption></figure>
-    </article>
-    <article class="case cs">
-      <div class="case-head">
-        <div>
-          <h3>Helpdesk: ticket search from 1.6 s to 0.007 s</h3>
-          <p class="tagline">The first screen agents use on every call now answers instantly.</p>
+          </div>
+          <figure class="cs-fig"><img src="assets/perf_child_wo.jpg" alt="Child work-order creation went from over 5 minutes to about 6 seconds, roughly 50 times faster, live" width="1200" height="621" loading="lazy"><figcaption>Before and after, on live. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7525184820981678080/" target="_blank" rel="noopener">Read the story on LinkedIn</a></figcaption></figure>
         </div>
-        <div class="pills"><span class="pill live">Staging, 2 Nov 2026</span><span class="pill">Odoo 12</span><span class="pill">11 indexes</span><span class="pill">No code change</span></div>
       </div>
-      <div class="psr psr4">
+      <div role="tabpanel" class="cs-panel" id="cs-hd" aria-labelledby="cs-hd-tab" hidden>
+        <p class="cs-badge">Staging</p>
+        <h3>Helpdesk ticket search: 1.6 s → 0.007 s</h3>
+        <p class="cs-sum">The first screen agents use on every call was slow to find tickets and customers. Using the slow-query log and EXPLAIN ANALYZE, I added 11 targeted indexes with no code change.</p>
+        <div class="cs-stats"><div><b>~200×</b><span>faster by ticket no.</span></div><div><b>11</b><span>indexes</span></div><div><b>0</b><span>table locks</span></div></div>
+        <button type="button" class="cs-more" aria-expanded="false" aria-controls="cs-hd-full">Read the full analysis</button>
+        <div class="cs-full" id="cs-hd-full" hidden>
+          <div class="psr psr4">
         <div><h4>The problem</h4><p>On every call, agents search the ticket, find the customer and open the ticket history, while the customer waits on the line. Each step had a delay: at least 1.6 s to find a ticket by its number and about 0.6 s for the ticket list. At hundreds of calls a day, and more at peak hours, those seconds added up to real queue time.</p></div>
         <div><h4>How I found the cause</h4><p>I turned on PostgreSQL's slow-query log on staging and matched it with Odoo's request log, which shows the time of every screen call. For each slow query I ran EXPLAIN ANALYZE to see where PostgreSQL read whole tables, then checked which of the filtered columns had no index.</p></div>
         <div><h4>What I changed</h4><ul><li>Added 11 targeted indexes: for opening a ticket (status history, e-mail history, contracts), for attachments looked up by work-order number, and trigram indexes so a customer can be found by part of a name, e-mail or mobile number.</li><li>Built them without locking any table, so users kept working, and checked afterwards that every index was valid.</li><li>No Python or view code changed.</li></ul></div>
         <div><h4>The result</h4><p>Ticket search by number went from <b>1.6 s to 0.007 s</b>, about 200× faster. The full ticket search went from <b>0.59 s to 0.13–0.32 s</b>. The ticket is found while the customer is still talking, which means shorter calls and a shorter queue.</p></div>
-      </div>
-      <figure class="cs-fig"><img src="assets/perf_helpdesk.jpg" alt="Helpdesk ticket search by number went from 1.6 seconds to 0.007 seconds, and the full ticket search from 0.59 seconds to 0.13 to 0.32 seconds, with 11 indexes" width="1200" height="579" loading="lazy"><figcaption>Database time per screen, measured on staging.</figcaption></figure>
-    </article>
-    <article class="case cs">
-      <div class="case-head">
-        <div>
-          <h3>Statement of Account: 790 ms to 2.7 ms</h3>
-          <p class="tagline">One missing index made PostgreSQL read 80× more data than it needed.</p>
+          </div>
+          <figure class="cs-fig"><img src="assets/perf_helpdesk.jpg" alt="Helpdesk ticket search by number went from 1.6 seconds to 0.007 seconds, and the full ticket search from 0.59 seconds to 0.13 to 0.32 seconds, with 11 indexes" width="1200" height="579" loading="lazy"><figcaption>Database time per screen, measured on staging.</figcaption></figure>
         </div>
-        <div class="pills"><span class="pill live">Staging</span><span class="pill">Odoo 12</span><span class="pill">EXPLAIN (ANALYZE, BUFFERS)</span></div>
       </div>
-      <div class="psr psr4">
+      <div role="tabpanel" class="cs-panel" id="cs-soa" aria-labelledby="cs-soa-tab" hidden>
+        <p class="cs-badge">Staging</p>
+        <h3>Statement of Account: 790 ms → 2.7 ms</h3>
+        <p class="cs-sum">One missing index made PostgreSQL scan a whole journal-entries table for each customer. EXPLAIN (ANALYZE, BUFFERS) showed it; one index fixed it.</p>
+        <div class="cs-stats"><div><b>80×</b><span>less data read</span></div><div><b>543 ms</b><span>JIT removed</span></div><div><b>3</b><span>indexes</span></div></div>
+        <button type="button" class="cs-more" aria-expanded="false" aria-controls="cs-soa-full">Read the full analysis</button>
+        <div class="cs-full" id="cs-soa-full" hidden>
+          <div class="psr psr4">
         <div><h4>The problem</h4><p>Opening a customer's Statement of Account took between 0.8 and 5.1 seconds in the server log, longer when the data was not already in memory. Agents open it whenever a customer asks how much they owe.</p></div>
         <div><h4>How I found the cause</h4><p>I ran the statement query with EXPLAIN (ANALYZE, BUFFERS) in pgAdmin. It read <b>106,348 data pages</b> because it scanned the whole journal-entries table to find one customer's entries, and PostgreSQL spent another 543 ms compiling the plan (JIT). A second query listed which filtered columns had an index: the customer column on journal entries did not.</p></div>
         <div><h4>What I changed</h4><ul><li>Added an index on the journal entries' customer column (account_move.partner_id).</li><li>Added two indexes on the statement lines the report joins to.</li><li>Ran the same EXPLAIN again to confirm the plan now uses the index.</li></ul></div>
         <div><h4>The result</h4><p>The query now runs in <b>2.7 ms instead of 790 ms</b>, reads <b>1,333 pages instead of 106,348</b> (80× less), and the 543 ms JIT step is gone. The answer is on screen before the customer finishes the question.</p></div>
-      </div>
-      <figure class="cs-fig"><img src="assets/perf_statement.jpg" alt="Statement of Account query went from 790 milliseconds to 2.7 milliseconds; data pages read fell from 106,348 to 1,333" width="1200" height="598" loading="lazy"><figcaption>Query plan before and after, measured on staging.</figcaption></figure>
-    </article>
-    <article class="case cs">
-      <div class="case-head">
-        <div>
-          <h3>Security incident: a hidden crypto miner</h3>
-          <p class="tagline">The server looked healthy. It was quietly working for a stranger.</p>
+          </div>
+          <figure class="cs-fig"><img src="assets/perf_statement.jpg" alt="Statement of Account query went from 790 milliseconds to 2.7 milliseconds; data pages read fell from 106,348 to 1,333" width="1200" height="598" loading="lazy"><figcaption>Query plan before and after, measured on staging.</figcaption></figure>
         </div>
-        <div class="pills"><span class="pill live">Odoo server</span><span class="pill">XML-RPC</span><span class="pill">Linux</span><span class="pill">Zero downtime</span></div>
       </div>
-      <div class="psr psr4">
+      <div role="tabpanel" class="cs-panel" id="cs-sec" aria-labelledby="cs-sec-tab" hidden>
+        <p class="cs-badge">Fixed</p>
+        <h3>Security incident: 642 attempts</h3>
+        <p class="cs-sum">A healthy-looking server was quietly mining crypto. I found 642 "admin" login attempts on open XML-RPC in archived logs and a miner hidden in a scheduled action, then hardened the server.</p>
+        <div class="cs-stats"><div><b>8</b><span>hardening steps</span></div><div><b>0</b><span>downtime</span></div><div><b>1</b><span>miner removed</span></div></div>
+        <button type="button" class="cs-more" aria-expanded="false" aria-controls="cs-sec-full">Read the full analysis</button>
+        <div class="cs-full" id="cs-sec-full" hidden>
+          <div class="psr psr4">
         <div><h4>The problem</h4><p>Odoo was running, users were logging in and nobody had complained. But staff worked from home, client sites and while travelling, so Odoo's XML-RPC, the side door other systems use to talk to Odoo, was open to the whole internet and protected only by a username and password.</p></div>
         <div><h4>How I found the cause</h4><p>Today's log came back clean, so I searched the older, archived logs too. One unknown IP had tried to log in as "admin" through XML-RPC <b>642 times</b>. Inside Odoo, the attacker had created a scheduled action that used the database to run commands on the server and start a cryptocurrency miner, named ".odoo_pg_health" to look like a health check, set to the lowest priority so nobody noticed, and sending its results to a public mining pool.</p></div>
         <div><h4>What I changed</h4><ul><li>Removed the scheduled action and the miner, and traced how the attacker got in.</li><li>Secured the server in 8 steps, including firewall rules on who can reach XML-RPC and the database.</li><li>Did it all with zero downtime: staff and portal users kept working the whole time.</li></ul></div>
         <div><h4>The result</h4><p>The attack was stopped and the side door closed. Since then I check three things on every Odoo server: who can reach XML-RPC from the internet, who can connect to the database from outside, and when the scheduled actions were last reviewed.</p></div>
+          </div>
+          <figure class="cs-fig"><img src="assets/security_incident.jpg" alt="642 login attempts as admin through open XML-RPC; a crypto miner ran from an Odoo scheduled action disguised as a health check; removed and the server secured in 8 steps with zero downtime" width="1200" height="587" loading="lazy"><figcaption>What I found and what I did. <a href="https://www.linkedin.com/posts/muhammad-faizan-a458b4a0_odoo-odoodevelopment-cybersecurity-share-7525222678526537729-xKfg/" target="_blank" rel="noopener">Read the story on LinkedIn</a></figcaption></figure>
+        </div>
       </div>
-      <figure class="cs-fig"><img src="assets/security_incident.jpg" alt="642 login attempts as admin through open XML-RPC; a crypto miner ran from an Odoo scheduled action disguised as a health check; removed and the server secured in 8 steps with zero downtime" width="1200" height="587" loading="lazy"><figcaption>What I found and what I did. <a href="https://www.linkedin.com/posts/muhammad-faizan-a458b4a0_odoo-odoodevelopment-cybersecurity-share-7525222678526537729-xKfg/" target="_blank" rel="noopener">Read the story on LinkedIn</a></figcaption></figure>
-    </article>
-
+      </div>
+    </div>
   </div>
 </section>
 
@@ -692,6 +723,23 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
     links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});
   }
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.cs-tab'));
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var k=e.key,n=null;
+      if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();sel(n,true);}});
+  });
+  document.querySelectorAll('.cs-more').forEach(function(b){
+    b.addEventListener('click',function(){var f=document.getElementById(b.getAttribute('aria-controls'));var open=f.hidden;f.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide the full analysis':'Read the full analysis';});
+  });
 })();
 </script>
 </body>
