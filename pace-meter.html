@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Speaking pace meter</title>
-<meta name="claude:search" content="A speaking speed meter that listens through the microphone and beeps when you talk too fast. Set a speed limit in syllables per second, or let the page learn your comfortable pace, then speak and watch the dial. Looks like a road speedometer with a speed limit sign. Also a speech rate monitor, talking speed alarm, voice practice tool.">
+<meta name="claude:search" content="A speaking speed meter that listens through the microphone and beeps and says slow down when you talk too fast. Set a speed limit in syllables per second, or let the page learn your comfortable pace, then speak and watch the dial. Looks like a road speedometer with a speed limit sign. Also a speech rate monitor, talking speed alarm, voice practice tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -19,13 +19,14 @@ input[type=range]{width:100%;height:44px;accent-color:currentColor;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#top{background:var(--top);color:var(--topink);padding:18px 0 26px;transition:background .25s}
+#top{background:var(--top);color:var(--topink);padding:18px 0 26px;transition:background .12s}
+#top.warn{background:#f07a1a;color:#1b1a17;--zone:#1b1a17}
 #top.fast{background:var(--red);color:#fff;--zone:#fff}
 #top h1{font-size:20px;font-weight:800}
 #g{display:grid;gap:14px 48px;align-items:center}
 #dial{display:block;width:100%;max-width:520px;margin:auto}
 #dial text{font:600 13px Overpass,sans-serif;fill:currentColor;text-anchor:middle}
-#needle{transition:transform .18s linear}
+#needle{transition:transform .1s linear}
 #num{text-align:center;font-size:76px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 #num small{display:block;font-size:16px;font-weight:600;line-height:1.5}
 #state{text-align:center;font-size:26px;font-weight:800;line-height:1.2;min-height:32px;margin-top:6px}
@@ -34,8 +35,8 @@ input[type=range]{width:100%;height:44px;accent-color:currentColor;margin:0}
 .lim label{font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 #go{flex:1 1 100%;min-height:60px;font-size:21px;font-weight:800;background:#1b1a17;color:#fff;border-color:#1b1a17}
-:root[data-theme=dark] #top:not(.fast) #go{background:#ffc629;color:#1b1a17}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #top:not(.fast) #go{background:#ffc629;color:#1b1a17}}
+:root[data-theme=dark] #top:not(.fast,.warn) #go{background:#ffc629;color:#1b1a17}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #top:not(.fast,.warn) #go{background:#ffc629;color:#1b1a17}}
 .btns button{flex:1 1 140px}
 #msg{margin-top:12px;font-weight:600}
 @media(min-width:760px){#g{grid-template-columns:1.15fr 1fr}}
@@ -52,7 +53,7 @@ input[type=range]{width:100%;height:44px;accent-color:currentColor;margin:0}
 <div>
 <div class="lim"><div id="sign" aria-hidden="true">4.5</div><div><label for="limit">Speed limit</label><input id="limit" type="range" min="2" max="8" step="0.1" value="4.5"></div></div>
 <div class="btns"><button id="go">Start listening</button><button id="cal">Learn my pace</button><button id="demo">Play sample</button></div>
-<p id="msg" role="status">Tap Start and speak. It beeps when you stay above the limit.</p>
+<p id="msg" role="status">Tap Start and speak. It beeps and tells you to slow down when you go above the limit.</p>
 </div></div></div></section>
 <style>
 #mid{padding-block:34px;display:grid;gap:36px 48px}
@@ -74,16 +75,19 @@ fieldset{border:0;margin:0}
 </style>
 <main class="in"><div id="mid">
 <section><h2>This session</h2>
-<div id="stats"><div><b id="s1">0:00</b><span>speaking time</span></div><div><b id="s2">–</b><span>average pace</span></div><div><b id="s3">–</b><span>within the limit</span></div><div><b id="s4">0</b><span>beeps</span></div></div>
+<div id="stats"><div><b id="s1">0:00</b><span>speaking time</span></div><div><b id="s2">–</b><span>average pace</span></div><div><b id="s3">–</b><span>within the limit</span></div><div><b id="s4">0</b><span>alerts</span></div></div>
 <svg id="chart" role="img" aria-label="Pace over the last 60 seconds, with the limit line"></svg><p class="note">Last 60 seconds. The red line is your limit.</p></section>
-<section><h2>Beep settings</h2>
-<div class="row"><label for="vol">Beep volume</label><input id="vol" type="range" min="0" max="100" value="60"><button id="test">Test beep</button></div>
-<fieldset class="row"><legend>Beep after you are too fast for</legend><div class="seg"><label><input type="radio" name="hold" id="h1" value="0.5">Half a second</label><label><input type="radio" name="hold" id="h2" value="1.5" checked>1.5 seconds</label><label><input type="radio" name="hold" id="h3" value="3">3 seconds</label></div></fieldset>
+<section><h2>Alert settings</h2>
+<div class="row"><label for="vol">Alert volume</label><input id="vol" type="range" min="0" max="100" value="60"><button id="test">Test alert</button></div>
+<fieldset class="row"><legend>Alert with</legend><div class="seg"><label><input type="radio" name="alert" id="alert-both" value="both">Beep and voice</label><label><input type="radio" name="alert" id="alert-voice" value="voice">Voice only</label><label><input type="radio" name="alert" id="alert-beep" value="beep">Beep only</label></div></fieldset>
+<fieldset class="row"><legend>Voice language</legend><div class="seg"><label><input type="radio" name="lang" id="lang-hi" value="hi">Hindi</label><label><input type="radio" name="lang" id="lang-en" value="en">English</label><label><input type="radio" name="lang" id="lang-ur" value="ur">Urdu</label></div></fieldset>
+<fieldset class="row"><legend>Reaction</legend><div class="seg"><label><input type="radio" name="sens" id="sens-quick" value="quick">Quick</label><label><input type="radio" name="sens" id="sens-normal" value="normal">Normal</label><label><input type="radio" name="sens" id="sens-relaxed" value="relaxed">Relaxed</label></div></fieldset>
 </section>
 <section id="past" hidden><h2>Past sessions</h2><ul id="hist"></ul><p><button id="clear">Clear history</button></p></section>
 </div>
 <section id="tips"><h2>Getting a good reading</h2>
-<p>Start with “Learn my pace”: speak for 15 seconds at the speed you want to keep. The limit is then set 15% above it.</p>
+<p>Start with “Learn my pace”: speak for 15 seconds at the speed you want to keep. The limit is then set 25% above it.</p>
+<p>If the alert comes too often, raise the limit a little or set Reaction to Normal. Use earphones if the voice disturbs others.</p>
 <p>Keep the phone 20 to 40 cm from your mouth in a quiet room. The meter counts sound peaks, so music and other voices are counted too. The number is an estimate; what matters is how it compares with your own limit.</p>
 <p>Phones usually block the microphone for other apps during a call. To use this on a call, run it on a second phone beside you.</p>
 <p>Sound is measured on your device as you speak. Nothing is recorded or sent.</p></section></main>
@@ -120,15 +124,17 @@ class Detector{
       else if(d>this.valley+dip){this.up=true;this.max=d;this.maxT=this.t}
     }}
 }
-// Pace over the last 3 s of speech, or null while silent.
-function paceAt(peaks,t){
+// Pace over the last win seconds of speech, or null while silent.
+function paceAt(peaks,t,win=2.2,need=4,span=.9){
   const last=peaks[peaks.length-1];if(last===undefined||t-last>.9)return null;
-  let i=peaks.length-1;while(i>0&&peaks[i-1]>t-3&&peaks[i]-peaks[i-1]<1.2)i--;
-  const n=peaks.length-i;return n<3?null:n/Math.max(1.5,t-peaks[i]+.1)}
+  let i=peaks.length-1;while(i>0&&peaks[i-1]>t-win&&peaks[i]-peaks[i-1]<1.2)i--;
+  const n=peaks.length-i;const d=t-peaks[i]+.1;return n<need||d<span?null:n/d}
+// A short window catches a clear burst early; the longer one catches being slightly over.
+function tooFast(peaks,t,limit){const q=paceAt(peaks,t,1.5,5),l=paceAt(peaks,t,3,7,1.8);return q!==null&&(q>limit*1.15||l!==null&&l>limit)}
 /*END*/
 {
 const $=i=>document.getElementById(i),MAX=9,KEY='pace-meter-v1';
-let S={limit:4.5,vol:60,hold:1.5,hist:[]};
+let S={limit:4.5,vol:70,alert:'both',lang:'hi',sens:'quick',hist:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const pt=(v,r)=>{const a=Math.PI*(1-v/MAX);return[160+r*Math.cos(a),160-r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ')};
@@ -139,25 +145,43 @@ function face(){let h=`<path d="${arc(0,S.limit,140)}" fill="none" stroke="curre
   $('face').innerHTML=h}
 function setLimit(v){S.limit=Math.round(Math.min(8,Math.max(2,v))*10)/10;$('limit').value=S.limit;$('sign').textContent=S.limit.toFixed(1);face();save()}
 
-let ctx,stream,node,src,det,wake,mode=null,busy=false,run=0,peaks,trace,st,timer,overSince,lastBeep,start0,demoNext;
+let ctx,stream,node,src,det,wake,mode=null,busy=false,run=0,peaks,trace,st,timer,overSince,lastBeep,start0,demoNext,quiet=0,level=0,alarm=false,shown=null,shownAt=0,recent=[];
+const HOLD={quick:.15,normal:.6,relaxed:1.5},SAY={hi:{l:'hi-IN',slow:'धीरे बोलिए',rest:'रुकिए, एक साँस लीजिए'},ur:{l:'ur-PK',slow:'آہستہ بولیے',rest:'رکیے، ایک سانس لیجیے'},en:{l:'en-US',slow:'Slow down, please',rest:'Pause, and take a breath'}};
 const clock=()=>mode==='demo'?(performance.now()-start0)/1000:det?det.t:0;
 const audio=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx};
-function beep(){const c=audio(),t=c.currentTime+.01,o=c.createOscillator(),g=c.createGain(),v=S.vol/100*.6;
-  o.frequency.value=880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+.14);g.gain.linearRampToValueAtTime(0,t+.18);
-  o.connect(g).connect(c.destination);o.start(t);o.stop(t+.2);
-  if(det)det.mute=det.t+.35;try{navigator.vibrate&&navigator.vibrate(150)}catch{}}
+// While an alert sounds, the meter ignores the microphone so it never counts its own voice.
+function hush(sec){quiet=clock()+sec;if(det)det.mute=quiet;peaks&&(peaks.length=0)}
+function beep(n=1){const c=audio(),v=S.vol/100*.7;
+  for(let i=0;i<n;i++){const t=c.currentTime+.01+i*.2,o=c.createOscillator(),g=c.createGain();
+    o.frequency.value=n>1?1040:880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+.1);g.gain.linearRampToValueAtTime(0,t+.14);
+    o.connect(g).connect(c.destination);o.start(t);o.stop(t+.16)}
+  try{navigator.vibrate&&navigator.vibrate(n>1?[120,80,120]:150)}catch{}
+  return n*.2}
+const synth=window.speechSynthesis;let utter,uTimer;synth?.getVoices();
+function speak(kind){
+  if(!synth)return false;
+  const vs=synth.getVoices(),find=k=>vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(k));
+  let k=S.lang,v=find(k);if(!v&&k==='ur'&&find('hi')){k='hi';v=find('hi')}if(!v&&vs.length){k='en';v=find('en')}
+  synth.cancel();const u=utter=new SpeechSynthesisUtterance(SAY[k][kind]);u.lang=SAY[k].l;if(v)u.voice=v;u.rate=.95;u.volume=S.vol/100;
+  const end=()=>{if(utter!==u)return;utter=null;clearTimeout(uTimer);ctx?.resume();if(mode)hush(.25)};
+  u.onend=u.onerror=end;clearTimeout(uTimer);uTimer=setTimeout(end,3500);synth.speak(u);return true}
+const unlock=()=>{if(synth&&S.alert!=='beep'){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}};
+function alertNow(kind='slow',n=1){
+  let d=0;if(S.alert!=='voice'||!synth)d=beep(n);
+  if(S.alert!=='beep'&&synth){if(mode)hush(4);setTimeout(()=>{if(kind!=='test'&&!mode)return;speak(kind==='test'?'slow':kind)},d*1000)}
+  else if(mode)hush(d+.15)}
 const say=t=>$('msg').textContent=t;
-function begin(m){mode=m;peaks=[];trace=[];st={talk:0,sum:0,n:0,ok:0,beeps:0};overSince=null;lastBeep=-9;start0=performance.now();demoNext=.5;
-  $('go').textContent='Stop';$('cal').disabled=$('demo').disabled=true;clearInterval(timer);timer=setInterval(tick,100)}
+function begin(m){mode=m;peaks=[];trace=[];st={talk:0,sum:0,n:0,ok:0,beeps:0};overSince=null;lastBeep=-9;quiet=0;level=0;alarm=false;shown=null;shownAt=0;recent=[];start0=performance.now();demoNext=.5;
+  $('go').textContent='Stop';$('cal').disabled=$('demo').disabled=true;clearInterval(timer);timer=setInterval(tick,50)}
 async function listen(m){
-  if(busy)return;busy=true;const id=++run;audio();say('Allow the microphone if asked.');
+  if(busy)return;busy=true;const id=++run;audio();unlock();say('Allow the microphone if asked.');
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw{name:'NotAllowedError'};
     const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     if(id!==run){s.getTracks().forEach(t=>t.stop());return}
     stream=s;await ctx.resume();
     det=new Detector(ctx.sampleRate,t=>peaks.push(t));begin(m);
-    src=ctx.createMediaStreamSource(s);node=ctx.createScriptProcessor(1024,1,1);
+    src=ctx.createMediaStreamSource(s);node=ctx.createScriptProcessor(512,1,1);
     node.onaudioprocess=e=>det&&det.push(e.inputBuffer.getChannelData(0));
     src.connect(node);node.connect(ctx.destination);
     s.getAudioTracks()[0].onended=()=>{stop();say('The microphone was interrupted. Tap Start to continue.')};
@@ -167,47 +191,54 @@ async function listen(m){
     say(e.name==='NotFoundError'?'No microphone was found on this device.':e.name==='NotAllowedError'?'The microphone is blocked here. Open this page in Safari or Chrome and allow the microphone in the browser settings. “Play sample” works without it.':'The microphone could not start. Close other apps that use it and try again.')}
   finally{busy=false}}
 function stop(){
-  const m=mode;mode=null;run++;clearInterval(timer);
+  const m=mode;mode=null;run++;synth?.cancel();utter=null;clearTimeout(uTimer);clearInterval(timer);
   if(node){node.onaudioprocess=null;node.disconnect();src.disconnect();node=src=null}
   if(stream){stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}
   det=null;wake?.release().catch(()=>{});wake=null;
   $('go').textContent='Start listening';$('cal').disabled=$('demo').disabled=false;
   if(m==='live'&&st.talk>=5){S.hist.unshift({d:Date.now(),talk:Math.round(st.talk),avg:st.sum/st.n,ok:st.ok/st.n,beeps:st.beeps});S.hist=S.hist.slice(0,10);save();hist()}
-  if(m)say('Stopped.');show(null);$('state').textContent='Ready';$('top').classList.remove('fast')}
+  if(m)say('Stopped.');show(null);$('state').textContent='Ready';$('top').classList.remove('fast','warn')}
 function show(r){$('val').textContent=(r||0).toFixed(1);$('needle').style.transform=`rotate(${Math.min(r||0,MAX)/MAX*180}deg)`}
 function tick(){
   const t=clock();
   if(mode==='demo'){while(demoNext<t){peaks.push(demoNext);const fast=demoNext>6&&demoNext<12;demoNext+=1/(S.limit*(fast?1.3:.78))*(.85+Math.random()*.3)}
     if(t>18){stop();say('That was a sample. Tap Start to use your own voice.');return}}
   while(peaks.length>200)peaks.shift();
-  const r=paceAt(peaks,t),over=r!==null&&r>S.limit;
-  if(r!==null){st.talk+=.1;st.sum+=r;st.n++;if(!over)st.ok++}
-  trace.push(r);if(trace.length>600)trace.shift();
+  if(t<quiet){peaks.length=0;trace.push(shown);if(trace.length>1200)trace.shift();return draw()}
+  const r=paceAt(peaks,t),over=mode!=='cal'&&tooFast(peaks,t,S.limit);
+  if(r!==null){st.talk+=.05;st.sum+=r;st.n++;if(r<=S.limit)st.ok++;shown=r;shownAt=t}
+  trace.push(r);if(trace.length>1200)trace.shift();
   if(mode==='cal'){
     show(r);$('state').textContent=r===null?'Keep speaking':'Learning your pace';
     say(`Speak at your comfortable speed. ${Math.max(0,Math.ceil(15-st.talk))} seconds left.`);
-    if(st.talk>=15){const a=st.sum/st.n;stop();setLimit(a*1.15);say(`Your pace is about ${a.toFixed(1)}. The limit is now ${S.limit.toFixed(1)}. Tap Start to practise.`)}
+    if(st.talk>=15){const a=st.sum/st.n;stop();setLimit(a*1.25);say(`Your pace is about ${a.toFixed(1)}. The limit is now ${S.limit.toFixed(1)}. Tap Start to practise.`)}
     return draw()}
-  if(over){overSince??=t}else overSince=null;
-  const alarm=over&&t-overSince>=S.hold;
-  if(alarm&&t-lastBeep>2.5){lastBeep=t;st.beeps++;beep()}
-  $('top').classList.toggle('fast',alarm);show(r);
-  const w=r===null?'Listening':alarm?'Too fast, slow down':over?'Getting fast':'Good pace';if($('state').textContent!==w)$('state').textContent=w;
+  if(over)overSince??=t;else overSince=null;
+  if(over&&t-overSince>=HOLD[S.sens]&&t-lastBeep>1){
+    // Each alert in a row is stronger; after three in 20 s it asks for a pause.
+    level=t-lastBeep<6?level+1:1;lastBeep=t;alarm=true;st.beeps++;recent=recent.filter(x=>x>t-20);recent.push(t);
+    const rest=recent.length>=3;if(rest)recent=[];
+    $('top').classList.remove('warn');$('top').classList.add('fast');$('state').textContent=rest?'Pause and breathe':'Slow down';show(shown);
+    alertNow(rest?'rest':'slow',level>1?2:1);return draw()}
+  if(alarm&&(r!==null&&!over||t-Math.max(shownAt,quiet)>2))alarm=false;
+  const warn=!alarm&&r!==null&&r>S.limit*.92;
+  $('top').classList.toggle('fast',alarm);$('top').classList.toggle('warn',warn);show(r??(alarm?shown:null));
+  const w=alarm?'Slow down':r===null?'Listening':warn?'Getting fast':t-lastBeep<5?'Good, keep this pace':'Good pace';if($('state').textContent!==w)$('state').textContent=w;
   draw()}
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function draw(){
   if(st){$('s1').textContent=mmss(st.talk);$('s2').textContent=st.n?(st.sum/st.n).toFixed(1):'–';$('s3').textContent=st.n?Math.round(st.ok/st.n*100)+'%':'–';$('s4').textContent=st.beeps}
   const c=$('chart'),w=c.clientWidth||300,h=130,y=v=>h-Math.min(v,MAX)/MAX*(h-6);let d='',pen=false;
-  (trace||[]).forEach((r,i)=>{if(r===null){pen=false;return}d+=(pen?'L':'M')+(i/600*w).toFixed(1)+' '+y(r).toFixed(1);pen=true});
+  (trace||[]).forEach((r,i)=>{if(r===null){pen=false;return}d+=(pen?'L':'M')+(i/1200*w).toFixed(1)+' '+y(r).toFixed(1);pen=true});
   c.innerHTML=`<path d="M0 ${y(S.limit)}H${w}" stroke="#d8372b" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`}
-function hist(){$('past').hidden=!S.hist.length;$('hist').innerHTML=S.hist.map(x=>`<li><span>${new Date(+x.d).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}<br><span class="note">${mmss(+x.talk)} speaking, ${+x.beeps} beep${+x.beeps===1?'':'s'}</span></span><b>${(+x.avg).toFixed(1)} avg, ${Math.round(x.ok*100)}% ok</b></li>`).join('')}
+function hist(){$('past').hidden=!S.hist.length;$('hist').innerHTML=S.hist.map(x=>`<li><span>${new Date(+x.d).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}<br><span class="note">${mmss(+x.talk)} speaking, ${+x.beeps} alert${+x.beeps===1?'':'s'}</span></span><b>${(+x.avg).toFixed(1)} avg, ${Math.round(x.ok*100)}% ok</b></li>`).join('')}
 $('go').onclick=()=>mode?stop():listen('live');
 $('cal').onclick=()=>listen('cal');
-$('demo').onclick=()=>{if(busy)return;audio();begin('demo');say('Sample voice: normal, then too fast, then normal again.')};
-$('test').onclick=beep;
+$('demo').onclick=()=>{if(busy)return;audio();unlock();begin('demo');say('Sample voice: normal, then too fast, then normal again.')};
+$('test').onclick=()=>alertNow('test');
 $('limit').oninput=e=>{setLimit(+e.target.value);draw()};
 $('vol').oninput=e=>{S.vol=+e.target.value;save()};
-document.querySelectorAll('[name=hold]').forEach(r=>{r.checked=+r.value===S.hold;r.onchange=()=>{S.hold=+r.value;save()}});
+for(const k of['alert','lang','sens'])document.querySelectorAll(`[name=${k}]`).forEach(r=>{r.checked=r.value===S[k];r.onchange=()=>{S[k]=r.value;save()}});
 $('clear').onclick=()=>{S.hist=[];save();hist()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode){stop();say('Paused because the page was hidden. Tap Start to continue.')}});
 $('vol').value=S.vol;setLimit(S.limit);hist();draw();const ro=new ResizeObserver(draw);ro.observe($('chart'));
